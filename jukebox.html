@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Song Jukebox · Walk-Up Music</title>
+  <meta name="description" content="Preview all 75 free Walk-Up Music starter tracks, send 1st Choice + Backup picks to your coach, or buy a DRM-free MP3 on 7digital and email it with your custom clip length.">
+  <link rel="canonical" href="https://emeargp.github.io/walkup-music/jukebox.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Walk-Up Music">
+  <meta property="og:title" content="Song Jukebox · Walk-Up Music">
+  <meta property="og:description" content="Preview all 75 free Walk-Up Music starter tracks, send 1st Choice + Backup picks to your coach, or buy a DRM-free MP3 on 7digital and email it with your custom clip length.">
+  <meta property="og:url" content="https://emeargp.github.io/walkup-music/jukebox.html">
+  <meta property="og:image" content="https://emeargp.github.io/walkup-music/img/website_logo.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Song Jukebox · Walk-Up Music">
+  <meta name="twitter:description" content="Preview all 75 free Walk-Up Music starter tracks, send 1st Choice + Backup picks to your coach, or buy a DRM-free MP3 on 7digital and email it with your custom clip length.">
+  <meta name="twitter:image" content="https://emeargp.github.io/walkup-music/img/website_logo.jpeg">
+  <link rel="icon" href="img/website_logo.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="css/site.css?v=11">
+
+
+</head>
+<body>
+  <aside class="sneak-banner" role="status">
+    <span class="sneak-badge">🚀 SNEAK PREVIEW</span>
+    <p class="sneak-copy">You’re previewing our upcoming mid-December release! Download the phone app on Google Play today — refreshed screens &amp; Wear OS smartwatch control arrive around Dec 15.</p>
+  </aside>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-alt" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">
+        <img src="img/website_logo.jpeg" alt="Walk-Up Music" width="46" height="46">
+      </span>
+      <span class="brand-title">Walk-Up Music</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="site-nav">
+          <a href="index.html">Home</a>
+          <a href="jukebox.html" class="active">Song Jukebox</a>
+          <a href="guide.html">Coach Guide</a>
+          <a href="community.html">Community</a>
+    </nav>
+  </header>
+  <main>
+    <section class="section jukebox-hero">
+      <h1>Official Song Jukebox</h1>
+      <p class="lede">Preview all 75 built-in starter clips. Want a commercial single? Buy the DRM-free MP3 yourself on 7digital and email the file to your coach. Or expand the Pick Builder to send free 1st Choice + Backup picks.</p>
+    </section>
+
+    <section class="section">
+      <div class="glass-card playstore-banner">
+        <div>
+          <h2>All 75 tracks come pre-installed in Walk-Up Music</h2>
+          <p class="muted">Instant offline dugout playback — zero MP3 hunting on game day. Custom DRM-free singles welcome too.</p>
+        </div>
+        <div class="play-cta">
+  <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.developmentfoundry.walkupmusic" target="_blank" rel="noopener">Get it on Google Play</a>
+  <p class="trial-note">Try 2 Full Game Days Free • No Credit Card Needed • $4.99 One-Time Unlock After</p>
+</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass-card referral-card">
+        <h2>Are You a Player or Parent? Send This to Your Coach</h2>
+        <p class="lede-sm">Share Walk-Up Music so your coach can assign walk-ups before game day — free jukebox picks or custom MP3s welcome.</p>
+        <div class="cta-row wrap">
+          <button type="button" class="btn btn-primary" id="copy-coach-invite">Copy Coach Invite</button>
+          <a class="btn btn-ghost" id="email-coach-invite" href="mailto:?subject=Walk-Up%20Music%20for%20our%20team&amp;body=Hey%20Coach%20%E2%80%94%20can%20we%20use%20Walk-Up%20Music%20for%20walk-up%20songs%3F%20Free%20jukebox%20%2B%20offline%20playback%3A%20https%3A%2F%2Femeargp.github.io%2Fwalkup-music%2F%0A">Email Coach</a>
+        </div>
+        <p class="toast hidden" id="invite-toast" role="status">Copied! Paste into your team chat or text thread.</p>
+      </div>
+    </section>
+
+    <section class="section sticky-builder">
+      <div class="glass-card builder-shell" id="pick-builder-shell">
+        <button type="button" class="builder-toggle" id="builder-toggle" aria-expanded="false" aria-controls="pick-builder-panel">
+          <span>⚾ Picking songs for your coach? Tap here to build &amp; send your 1st Choice + Backup picks ▾</span>
+        </button>
+        <div id="pick-builder-panel" class="builder-panel" hidden>
+          <div id="pick-banner" class="pick-banner glass-card hidden" role="status">
+            <p>⚾ Picking walk-up songs for your team? Enter your name below, tap 1st Choice &amp; Backup on any free track below, and send your picks back!</p>
+          </div>
+          <div class="builder-card" id="pick-builder">
+            <h2>Player Pick Builder</h2>
+            <p class="muted">Choose only from the free built-in catalog below. No write-in commercial requests — buy those yourself and email the MP3.</p>
+            <div class="builder-grid">
+              <label>Player Name
+                <input id="player-name" type="text" autocomplete="name" placeholder="Jordan Lee">
+              </label>
+              <label>Jersey #
+                <input id="jersey-number" type="text" inputmode="numeric" placeholder="12">
+              </label>
+            </div>
+            <div class="selection-row">
+              <div class="sel-pill" id="first-pill"><span class="sel-label">1st Choice</span><span class="sel-value" id="first-value">Not set</span></div>
+              <div class="sel-pill" id="backup-pill"><span class="sel-label">Backup</span><span class="sel-value" id="backup-value">Not set</span></div>
+            </div>
+            <div class="cta-row wrap">
+              <button type="button" class="btn btn-primary" id="copy-picks">Copy Picks for Group Chat</button>
+              <button type="button" class="btn btn-ghost" id="email-picks">Email Picks in Thread</button>
+            </div>
+            <p class="toast hidden" id="copy-toast" role="status">Copied! Switch back to your team text/chat thread and paste.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass-card commercial-card commercial-priority">
+        <h2>Want a Specific Commercial Song? Buy &amp; Email Your Own MP3</h2>
+        <p class="lede-sm">Players buy a DRM-free single themselves on 7digital, then email the .mp3 file to the coach — no write-in request form, no coach checkout. Walk-up snippets can be any custom length: a 2s stinger, 5s quick hit, 10s–15s chorus, or the full song if the umpire allows.</p>
+        <ol class="steps">
+          <li>Search and buy the DRM-free <strong>.mp3</strong> single yourself on 7digital (~$1.29).</li>
+          <li>Download the <strong>.mp3</strong> file to your phone.</li>
+          <li>Tap <strong>Email My MP3 to Coach</strong> below, attach the downloaded .mp3, include your preferred <strong>Start Time</strong> and <strong>Clip Length</strong>, and the coach imports it into the app.</li>
+        </ol>
+        <div class="seven-row">
+          <input id="seven-query" type="search" placeholder="Search song or artist on 7digital…">
+          <button type="button" class="btn btn-primary" id="seven-search">Search 7digital MP3s</button>
+        </div>
+        <div class="builder-grid">
+          <label>Player Name
+            <input id="mp3-name" type="text" placeholder="Jordan Lee">
+          </label>
+          <label>Jersey #
+            <input id="mp3-jersey" type="text" inputmode="numeric" placeholder="12">
+          </label>
+          <label>Start Time
+            <input id="mp3-start" type="text" placeholder="e.g. 0:45">
+          </label>
+          <label>Clip Length (seconds or Full)
+            <input id="custom-clip-length" type="text" inputmode="numeric" placeholder="e.g. 5, 10, or Full" value="10">
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary" id="email-mp3">Email My MP3 to Coach</button>
+        <p class="muted">Reminder: attach the downloaded .mp3 file in your email app before sending.</p>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <h2 class="section-title">Built-In Free Catalog (#1–#75)</h2>
+      <div class="catalog-toolbar glass-card">
+        <label class="grow">Search free catalog
+          <input id="track-search" type="search" placeholder="Search #number or title…">
+        </label>
+      </div>
+      <div class="genre-stack" id="genre-stack">
+        <details class="genre-accordion glass-card" data-genre="Stadium Rock">
+          <summary>
+            <span class="genre-name">Stadium Rock</span>
+            <span class="genre-count">21 tracks</span>
+            <span class="genre-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="track-grid">
+            <article class="track-card glass-card" data-n="2" data-id="starter_epic_anthem" data-title="Epic Anthem" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#2</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Epic Anthem</h3>
+              <audio preload="none" src="audio/starter_epic_anthem.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="3" data-id="starter_arena_rock" data-title="Arena Rock" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#3</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Arena Rock</h3>
+              <audio preload="none" src="audio/starter_arena_rock.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="8" data-id="starter_sports_rock" data-title="Sports Rock" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#8</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Sports Rock</h3>
+              <audio preload="none" src="audio/starter_sports_rock.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="23" data-id="starter_see_ya_rock" data-title="See Ya" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#23</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">See Ya</h3>
+              <audio preload="none" src="audio/starter_see_ya_rock.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="34" data-id="starter_outta_park_femme" data-title="Outta the Park" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#34</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Outta the Park</h3>
+              <audio preload="none" src="audio/starter_outta_park_femme.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="35" data-id="starter_outta_park_male" data-title="Boom Drop" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#35</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Boom Drop</h3>
+              <audio preload="none" src="audio/starter_outta_park_male.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="36" data-id="starter_unbreakable_rock" data-title="Look At Us Now" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#36</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Look At Us Now</h3>
+              <audio preload="none" src="audio/starter_unbreakable_rock.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="37" data-id="starter_back_up_wall" data-title="Watch It Fly" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#37</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Watch It Fly</h3>
+              <audio preload="none" src="audio/starter_back_up_wall.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="38" data-id="starter_bring_the_heat" data-title="Bring the Heat" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#38</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Bring the Heat</h3>
+              <audio preload="none" src="audio/starter_bring_the_heat.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="40" data-id="starter_clear_fences_crunch" data-title="Fences Crunch" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#40</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Fences Crunch</h3>
+              <audio preload="none" src="audio/starter_clear_fences_crunch.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="41" data-id="starter_step_up_plate" data-title="Step Up to the Plate" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#41</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Step Up to the Plate</h3>
+              <audio preload="none" src="audio/starter_step_up_plate.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="42" data-id="starter_lets_go_riff" data-title="Let's Go Riff" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#42</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Let's Go Riff</h3>
+              <audio preload="none" src="audio/starter_lets_go_riff.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="43" data-id="starter_taking_over" data-title="Taking Over" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#43</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Taking Over</h3>
+              <audio preload="none" src="audio/starter_taking_over.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="44" data-id="starter_make_way" data-title="Make Way" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#44</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Make Way</h3>
+              <audio preload="none" src="audio/starter_make_way.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="45" data-id="starter_clear_the_lane" data-title="Clear the Lane" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#45</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Clear the Lane</h3>
+              <audio preload="none" src="audio/starter_clear_the_lane.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="46" data-id="starter_step_into_spotlight" data-title="Step Into the Spotlight" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#46</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Step Into the Spotlight</h3>
+              <audio preload="none" src="audio/starter_step_into_spotlight.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="47" data-id="starter_turn_it_up_riff" data-title="Turn It Up" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#47</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Turn It Up</h3>
+              <audio preload="none" src="audio/starter_turn_it_up_riff.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="48" data-id="starter_master_of_the_game" data-title="Master of the Game" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#48</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Master of the Game</h3>
+              <audio preload="none" src="audio/starter_master_of_the_game.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="49" data-id="starter_clear_the_lane_rock" data-title="Clear the Lane Rock" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#49</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Clear the Lane Rock</h3>
+              <audio preload="none" src="audio/starter_clear_the_lane_rock.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="50" data-id="starter_kickoff_chant" data-title="Kickoff Chant" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#50</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Kickoff Chant</h3>
+              <audio preload="none" src="audio/starter_kickoff_chant.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="51" data-id="starter_stepping_on_field" data-title="Stepping on the Field" data-genre="Stadium Rock">
+              <div class="track-top">
+                <span class="track-num">#51</span>
+                <span class="genre-tag">Stadium Rock</span>
+              </div>
+              <h3 class="track-title">Stepping on the Field</h3>
+              <audio preload="none" src="audio/starter_stepping_on_field.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="genre-accordion glass-card" data-genre="Hip-Hop &amp; Pop-Rap">
+          <summary>
+            <span class="genre-name">Hip-Hop &amp; Pop-Rap</span>
+            <span class="genre-count">19 tracks</span>
+            <span class="genre-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="track-grid">
+            <article class="track-card glass-card" data-n="1" data-id="starter_trap_drop" data-title="Trap Drop" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#1</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Trap Drop</h3>
+              <audio preload="none" src="audio/starter_trap_drop.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="6" data-id="starter_hiphop_hook" data-title="Hip-Hop Hook" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#6</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Hip-Hop Hook</h3>
+              <audio preload="none" src="audio/starter_hiphop_hook.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="10" data-id="starter_breakbeat_groove" data-title="Breakbeat Groove" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#10</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Breakbeat Groove</h3>
+              <audio preload="none" src="audio/starter_breakbeat_groove.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="13" data-id="starter_mvp_anthem" data-title="MVP / First Place" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#13</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">MVP / First Place</h3>
+              <audio preload="none" src="audio/starter_mvp_anthem.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="14" data-id="starter_maximum_drop" data-title="Bigger, Bolder, Faster" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#14</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Bigger, Bolder, Faster</h3>
+              <audio preload="none" src="audio/starter_maximum_drop.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="15" data-id="starter_in_touch_pop" data-title="In Touch" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#15</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">In Touch</h3>
+              <audio preload="none" src="audio/starter_in_touch_pop.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="16" data-id="starter_lets_go_hype" data-title="Let's Go! / Best Day" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#16</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Let's Go! / Best Day</h3>
+              <audio preload="none" src="audio/starter_lets_go_hype.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="24" data-id="starter_grand_slam_rap" data-title="Grand Slam" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#24</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Grand Slam</h3>
+              <audio preload="none" src="audio/starter_grand_slam_rap.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="26" data-id="starter_top_of_lineup" data-title="Top of the Lineup" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#26</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Top of the Lineup</h3>
+              <audio preload="none" src="audio/starter_top_of_lineup.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="27" data-id="starter_we_dont_stop" data-title="We Don't Stop" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#27</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">We Don't Stop</h3>
+              <audio preload="none" src="audio/starter_we_dont_stop.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="29" data-id="starter_trophy_season_femme" data-title="Trophy Season" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#29</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Trophy Season</h3>
+              <audio preload="none" src="audio/starter_trophy_season_femme.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="30" data-id="starter_trophy_season_male" data-title="Take the Mound" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#30</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Take the Mound</h3>
+              <audio preload="none" src="audio/starter_trophy_season_male.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="31" data-id="starter_all_gas_drill" data-title="All Gas No Brakes" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#31</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">All Gas No Brakes</h3>
+              <audio preload="none" src="audio/starter_all_gas_drill.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="32" data-id="starter_speed_of_light" data-title="Speed of Light" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#32</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Speed of Light</h3>
+              <audio preload="none" src="audio/starter_speed_of_light.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="55" data-id="starter_champion_swagger" data-title="Champion Swagger" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#55</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Champion Swagger</h3>
+              <audio preload="none" src="audio/starter_champion_swagger.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="56" data-id="starter_amapiano_break" data-title="Amapiano Break" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#56</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Amapiano Break</h3>
+              <audio preload="none" src="audio/starter_amapiano_break.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="57" data-id="starter_full_price" data-title="Full Price" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#57</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Full Price</h3>
+              <audio preload="none" src="audio/starter_full_price.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="58" data-id="starter_main_event_intro" data-title="Main Event Intro" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#58</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Main Event Intro</h3>
+              <audio preload="none" src="audio/starter_main_event_intro.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="59" data-id="starter_stadium_lights" data-title="Stadium Lights" data-genre="Hip-Hop &amp; Pop-Rap">
+              <div class="track-top">
+                <span class="track-num">#59</span>
+                <span class="genre-tag">Hip-Hop &amp; Pop-Rap</span>
+              </div>
+              <h3 class="track-title">Stadium Lights</h3>
+              <audio preload="none" src="audio/starter_stadium_lights.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="genre-accordion glass-card" data-genre="Ballpark Classical">
+          <summary>
+            <span class="genre-name">Ballpark Classical</span>
+            <span class="genre-count">12 tracks</span>
+            <span class="genre-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="track-grid">
+            <article class="track-card glass-card" data-n="17" data-id="starter_vivaldi_summer" data-title="Summer Presto" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#17</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Summer Presto</h3>
+              <audio preload="none" src="audio/starter_vivaldi_summer.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="18" data-id="starter_william_tell" data-title="William Tell Gallop" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#18</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">William Tell Gallop</h3>
+              <audio preload="none" src="audio/starter_william_tell.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="19" data-id="starter_beethoven_5" data-title="Fate Motive" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#19</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Fate Motive</h3>
+              <audio preload="none" src="audio/starter_beethoven_5.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="67" data-id="starter_beethoven5_intro" data-title="Beethoven 5 Intro" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#67</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Beethoven 5 Intro</h3>
+              <audio preload="none" src="audio/starter_beethoven5_intro.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="68" data-id="starter_beethoven5_horns" data-title="Beethoven 5 Horns" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#68</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Beethoven 5 Horns</h3>
+              <audio preload="none" src="audio/starter_beethoven5_horns.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="69" data-id="starter_beethoven5_climax" data-title="Beethoven 5 Climax" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#69</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Beethoven 5 Climax</h3>
+              <audio preload="none" src="audio/starter_beethoven5_climax.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="70" data-id="starter_valkyries_horns" data-title="Valkyries Horns" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#70</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Valkyries Horns</h3>
+              <audio preload="none" src="audio/starter_valkyries_horns.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="71" data-id="starter_valkyries_strings" data-title="Valkyries Strings" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#71</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Valkyries Strings</h3>
+              <audio preload="none" src="audio/starter_valkyries_strings.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="72" data-id="starter_1812_cannons" data-title="1812 Cannons" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#72</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">1812 Cannons</h3>
+              <audio preload="none" src="audio/starter_1812_cannons.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="73" data-id="starter_1812_march" data-title="1812 March" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#73</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">1812 March</h3>
+              <audio preload="none" src="audio/starter_1812_march.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="74" data-id="starter_mountain_king_intro" data-title="Mountain King Intro" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#74</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Mountain King Intro</h3>
+              <audio preload="none" src="audio/starter_mountain_king_intro.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="75" data-id="starter_mountain_king_finale" data-title="Mountain King Finale" data-genre="Ballpark Classical">
+              <div class="track-top">
+                <span class="track-num">#75</span>
+                <span class="genre-tag">Ballpark Classical</span>
+              </div>
+              <h3 class="track-title">Mountain King Finale</h3>
+              <audio preload="none" src="audio/starter_mountain_king_finale.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="genre-accordion glass-card" data-genre="Country &amp; Dugout Stomp">
+          <summary>
+            <span class="genre-name">Country &amp; Dugout Stomp</span>
+            <span class="genre-count">4 tracks</span>
+            <span class="genre-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="track-grid">
+            <article class="track-card glass-card" data-n="9" data-id="starter_country_stomp" data-title="Country Stomp" data-genre="Country &amp; Dugout Stomp">
+              <div class="track-top">
+                <span class="track-num">#9</span>
+                <span class="genre-tag">Country &amp; Dugout Stomp</span>
+              </div>
+              <h3 class="track-title">Country Stomp</h3>
+              <audio preload="none" src="audio/starter_country_stomp.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="22" data-id="starter_take_home_plate" data-title="Take Home Plate" data-genre="Country &amp; Dugout Stomp">
+              <div class="track-top">
+                <span class="track-num">#22</span>
+                <span class="genre-tag">Country &amp; Dugout Stomp</span>
+              </div>
+              <h3 class="track-title">Take Home Plate</h3>
+              <audio preload="none" src="audio/starter_take_home_plate.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="25" data-id="starter_steal_second_stomp" data-title="Steal Second" data-genre="Country &amp; Dugout Stomp">
+              <div class="track-top">
+                <span class="track-num">#25</span>
+                <span class="genre-tag">Country &amp; Dugout Stomp</span>
+              </div>
+              <h3 class="track-title">Steal Second</h3>
+              <audio preload="none" src="audio/starter_steal_second_stomp.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="28" data-id="starter_batter_up_clap" data-title="Batter Up!" data-genre="Country &amp; Dugout Stomp">
+              <div class="track-top">
+                <span class="track-num">#28</span>
+                <span class="genre-tag">Country &amp; Dugout Stomp</span>
+              </div>
+              <h3 class="track-title">Batter Up!</h3>
+              <audio preload="none" src="audio/starter_batter_up_clap.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="genre-accordion glass-card" data-genre="Latin, Caribbean &amp; Cricket">
+          <summary>
+            <span class="genre-name">Latin, Caribbean &amp; Cricket</span>
+            <span class="genre-count">8 tracks</span>
+            <span class="genre-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="track-grid">
+            <article class="track-card glass-card" data-n="7" data-id="starter_latin_horns" data-title="Latin Horns" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#7</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Latin Horns</h3>
+              <audio preload="none" src="audio/starter_latin_horns.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="20" data-id="starter_latin_bateando" data-title="Bateando" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#20</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Bateando</h3>
+              <audio preload="none" src="audio/starter_latin_bateando.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="21" data-id="starter_stealing_third" data-title="Stealing Third" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#21</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Stealing Third</h3>
+              <audio preload="none" src="audio/starter_stealing_third.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="60" data-id="starter_bye_bye_ball" data-title="Bye Bye Ball" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#60</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Bye Bye Ball</h3>
+              <audio preload="none" src="audio/starter_bye_bye_ball.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="61" data-id="starter_viene_el_bateador" data-title="Viene el Bateador" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#61</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Viene el Bateador</h3>
+              <audio preload="none" src="audio/starter_viene_el_bateador.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="62" data-id="starter_out_the_park" data-title="Out the Park" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#62</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Out the Park</h3>
+              <audio preload="none" src="audio/starter_out_the_park.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="63" data-id="starter_walked_up_mound" data-title="Walked Up the Mound" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#63</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Walked Up the Mound</h3>
+              <audio preload="none" src="audio/starter_walked_up_mound.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="64" data-id="starter_full_count_heat" data-title="Full Count Heat" data-genre="Latin, Caribbean &amp; Cricket">
+              <div class="track-top">
+                <span class="track-num">#64</span>
+                <span class="genre-tag">Latin, Caribbean &amp; Cricket</span>
+              </div>
+              <h3 class="track-title">Full Count Heat</h3>
+              <audio preload="none" src="audio/starter_full_count_heat.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="genre-accordion glass-card" data-genre="Brass, Organ &amp; Stadium Anthems">
+          <summary>
+            <span class="genre-name">Brass, Organ &amp; Stadium Anthems</span>
+            <span class="genre-count">11 tracks</span>
+            <span class="genre-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="track-grid">
+            <article class="track-card glass-card" data-n="4" data-id="starter_cinematic_drums" data-title="Cinematic Drums" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#4</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Cinematic Drums</h3>
+              <audio preload="none" src="audio/starter_cinematic_drums.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="5" data-id="starter_stomp_clap" data-title="Stomp &amp; Clap" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#5</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Stomp &amp; Clap</h3>
+              <audio preload="none" src="audio/starter_stomp_clap.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="11" data-id="starter_stadium_brass" data-title="Stadium Brass" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#11</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Stadium Brass</h3>
+              <audio preload="none" src="audio/starter_stadium_brass.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="12" data-id="starter_marching_groove" data-title="Marching Groove" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#12</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Marching Groove</h3>
+              <audio preload="none" src="audio/starter_marching_groove.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="33" data-id="starter_own_the_day" data-title="Own the Day" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#33</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Own the Day</h3>
+              <audio preload="none" src="audio/starter_own_the_day.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="39" data-id="starter_clear_fences_chant" data-title="Clear the Fences" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#39</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Clear the Fences</h3>
+              <audio preload="none" src="audio/starter_clear_fences_chant.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="52" data-id="starter_my_time_my_game" data-title="My Time, My Game" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#52</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">My Time, My Game</h3>
+              <audio preload="none" src="audio/starter_my_time_my_game.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="53" data-id="starter_brass_fanfare" data-title="Brass Fanfare" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#53</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Brass Fanfare</h3>
+              <audio preload="none" src="audio/starter_brass_fanfare.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="54" data-id="starter_own_the_night" data-title="Own the Night" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#54</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Own the Night</h3>
+              <audio preload="none" src="audio/starter_own_the_night.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="65" data-id="starter_championship_fanfare" data-title="Championship Fanfare" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#65</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Championship Fanfare</h3>
+              <audio preload="none" src="audio/starter_championship_fanfare.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+            <article class="track-card glass-card" data-n="66" data-id="starter_arena_bass_drop" data-title="Arena Bass Drop" data-genre="Brass, Organ &amp; Stadium Anthems">
+              <div class="track-top">
+                <span class="track-num">#66</span>
+                <span class="genre-tag">Brass, Organ &amp; Stadium Anthems</span>
+              </div>
+              <h3 class="track-title">Arena Bass Drop</h3>
+              <audio preload="none" src="audio/starter_arena_bass_drop.mp3"></audio>
+              <div class="track-actions">
+                <button type="button" class="btn btn-tiny play-btn" data-action="play">▶ Play</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="first">1st Choice</button>
+                <button type="button" class="btn btn-tiny choice-btn" data-action="backup">Backup</button>
+              </div>
+            </article>
+          </div>
+        </details>
+
+      </div>
+      <p class="muted center" id="empty-filter" hidden>No tracks match that search.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <p>Walk-Up Music · $4.99 one-time · Zero subscriptions · 100% offline dugout playback</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="guide.html">Coach Guide</a> · <a href="jukebox.html">Song Jukebox</a></p>
+  </footer>
+  <div class="mobile-sticky" id="mobile-sticky" role="complementary">
+    <button type="button" class="sticky-dismiss" id="sticky-dismiss" aria-label="Dismiss">×</button>
+    <div class="sticky-copy">
+      <strong>Walk-Up Music • 2 Free Game Days</strong>
+    </div>
+    <a class="btn btn-primary sticky-cta" href="https://play.google.com/store/apps/details?id=com.developmentfoundry.walkupmusic" target="_blank" rel="noopener">Try Free ↗</a>
+  </div>
+  <script src="js/site.js?v=11" defer></script>
+  <script src="js/jukebox.js?v=11" defer></script>
+</body>
+</html>

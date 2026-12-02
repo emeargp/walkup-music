@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emeargp.github.io/walkup-music/sitemap.xml
